@@ -669,13 +669,13 @@ export default function SuperAdminDashboard() {
                               {x.type === 'CONTENT_MISSING_ON_PHONE_LINE' && (
                                 <ul className="mt-1 text-xs text-gray-400 list-disc pl-4">
                                   {(x.items?.notes || []).map(n => <li key={n.id}>Voice note: {n.title || 'Untitled'} → keypad {n.slot}</li>)}
-                                  {(x.items?.wills || []).map(w => <li key={w.id}>Voice will: {w.title || 'Untitled'} → will slot {w.slot}</li>)}
+                                  {(x.items?.wills || []).map(w => <li key={w.id}>Legacy Statement: {w.title || 'Untitled'} → slot {w.slot}</li>)}
                                 </ul>
                               )}
                               {x.type === 'CONTENT_RELINK' && (
                                 <ul className="mt-1 text-xs text-gray-400 list-disc pl-4">
                                   {(x.items?.notes || []).map(n => <li key={n.id}>Voice note: {n.title || 'Untitled'} is in keypad {n.to}{n.from ? ` (app said ${n.from})` : ''}</li>)}
-                                  {(x.items?.wills || []).map(w => <li key={w.id}>Voice will: {w.title || 'Untitled'} is in will slot {w.to}{w.from ? ` (app said ${w.from})` : ''}</li>)}
+                                  {(x.items?.wills || []).map(w => <li key={w.id}>Legacy Statement: {w.title || 'Untitled'} is in slot {w.to}{w.from ? ` (app said ${w.from})` : ''}</li>)}
                                 </ul>
                               )}
                             </div>

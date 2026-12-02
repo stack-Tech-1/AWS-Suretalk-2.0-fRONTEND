@@ -44,7 +44,7 @@ const ACTION_LABELS = {
   SEND_PASSWORD_RESET: 'Sent a password reset', EXPORT_USERS: 'Exported users', SUPER_EXPORT_USERS: 'Exported all users',
   SUPER_EXPORT_USER_DATA: 'Exported a user\'s data', SUPER_CHANGE_PLAN: 'Changed a user\'s plan', SUPER_RESYNC_USER: 'Re-synced a user from the phone line',
   IMPERSONATE_USER: 'Started viewing as a user', IMPERSONATE_EXIT: 'Stopped viewing as a user',
-  RELEASE_WILL: 'Released a voice will', LISTEN_WILL: 'Listened to a voice will', REMOVE_WILL: 'Removed a voice will', RESTORE_WILL: 'Restored a voice will',
+  RELEASE_WILL: 'Released a Legacy Statement', LISTEN_WILL: 'Listened to a Legacy Statement', REMOVE_WILL: 'Removed a Legacy Statement', RESTORE_WILL: 'Restored a Legacy Statement',
   EXPORT_SCHEDULED_MSGS: 'Exported scheduled messages', EXPORT_LOGS: 'Exported system logs', CLEAR_OLD_LOGS: 'Cleared old logs',
   UPDATE_SETTINGS: 'Changed platform settings', SYNC_RETRY: 'Retried a failed sync', SYNC_EDIT_RETRY: 'Edited and retried a failed sync', SYNC_DISMISS: 'Dismissed a failed sync',
   PHONE_SYNC_RETRY: 'Retried a failed phone-line sync', PHONE_SYNC_DISMISS: 'Dismissed a failed phone-line sync', SYNC_RECONCILE_RUN: 'Ran the app and phone line check', SYNC_CONTENT_COPY: 'Fixed recordings between the app and phone line',

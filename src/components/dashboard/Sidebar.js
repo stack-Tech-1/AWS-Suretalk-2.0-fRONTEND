@@ -103,7 +103,7 @@ export default function Sidebar({
   const adminMenu = [
     { icon: <BarChart3 className="w-5 h-5" />, label: "Overview", href: "/adminDashboard", count: null },
     { icon: <Users className="w-5 h-5" />, label: "Users", href: "/adminDashboard/users", count: loading ? null : extractNumber(stats?.users) },
-    { icon: <MessageSquare className="w-5 h-5" />, label: "Voice Wills", href: "/adminDashboard/wills", count: loading ? null : extractNumber(stats?.wills) },
+    { icon: <MessageSquare className="w-5 h-5" />, label: "Legacy Statements", href: "/adminDashboard/wills", count: loading ? null : extractNumber(stats?.wills) },
     { icon: <Clock className="w-5 h-5" />, label: "Scheduled", href: "/adminDashboard/messages", count: loading ? null : extractNumber(stats?.scheduled) },
     { icon: <FileText className="w-5 h-5" />, label: "System Logs", href: "/adminDashboard/logs", count: loading ? null : extractNumber(stats?.logs) },
     { icon: <Archive className="w-5 h-5" />, label: "Storage", href: "/adminDashboard/storage", count: null },

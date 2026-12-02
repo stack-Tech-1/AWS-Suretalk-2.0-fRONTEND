@@ -74,7 +74,7 @@ export default function AdminRequests() {
 
   const approve = (r) => confirm.open({
     title: `Give ${r.full_name} admin access?`,
-    message: <>They&apos;ll be able to see and change every user&apos;s data, including voice wills. Only approve people you know. They&apos;ll get an email saying they can sign in.</>,
+    message: <>They&apos;ll be able to see and change every user&apos;s data, including Legacy Statements. Only approve people you know. They&apos;ll get an email saying they can sign in.</>,
     confirmLabel: 'Approve',
     onConfirm: () => after(() => api.approveAdminRequest(r.id), `${r.full_name} can now sign in as an admin`),
   });

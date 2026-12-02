@@ -10,7 +10,7 @@ export default function MobileMenu({ isOpen, onClose, type = "user" }) {
     ? [
         { label: "Admin Home", href: "/admin", icon: <Home className="w-5 h-5" /> },
         { label: "Users", href: "/admin/users", icon: <Users className="w-5 h-5" /> },
-        { label: "Voice Wills", href: "/admin/wills", icon: <MessageSquare className="w-5 h-5" /> },
+        { label: "Legacy Statements", href: "/admin/wills", icon: <MessageSquare className="w-5 h-5" /> },
         { label: "Settings", href: "/admin/settings", icon: <Settings className="w-5 h-5" /> },
       ]
     : [

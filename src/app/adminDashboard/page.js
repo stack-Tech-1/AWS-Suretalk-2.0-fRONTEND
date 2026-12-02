@@ -183,7 +183,7 @@ export default function AdminHome() {
   const quickActions = [
     { icon: Users, label: "Manage users", color: "bg-blue-500", href: "/adminDashboard/users" },
     { icon: Eye, label: "View logs", color: "bg-purple-500", href: "/adminDashboard/logs" },
-    { icon: FileText, label: "Voice wills", color: "bg-red-500", href: "/adminDashboard/wills" },
+    { icon: FileText, label: "Legacy Statements", color: "bg-red-500", href: "/adminDashboard/wills" },
     { icon: Settings, label: "Settings", color: "bg-gray-600", href: "/adminDashboard/settings" },
   ];
 

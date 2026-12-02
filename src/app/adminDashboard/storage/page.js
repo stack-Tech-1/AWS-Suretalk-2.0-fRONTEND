@@ -7,7 +7,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { api } from "@/utils/api";
 import { formatBytes, planInfo } from "@/components/admin/userShared";
 
-const BUCKET_COLORS = { 'Voice notes': 'bg-blue-500', 'Legacy Vault': 'bg-purple-500', 'Voice wills': 'bg-emerald-500' };
+const BUCKET_COLORS = { 'Voice notes': 'bg-blue-500', 'Legacy Vault': 'bg-purple-500', 'Legacy Statements': 'bg-emerald-500' };
 
 export default function StorageOverview() {
   const [data, setData] = useState(null);
@@ -118,7 +118,7 @@ export default function StorageOverview() {
           ) : <p className="text-sm text-gray-500">No recordings stored in S3 yet.</p>}
           <p className="text-xs text-gray-500 mt-5 pt-4 border-t border-gray-200 dark:border-gray-700 flex items-start gap-2">
             <FileText className="w-4 h-4 flex-shrink-0" />
-            {wills.total.toLocaleString()} voice wills ({wills.phone.toLocaleString()} recorded by phone){wills.backups ? `, ${wills.backups} backed up to S3 after removal` : ''}.
+            {wills.total.toLocaleString()} Legacy Statements ({wills.phone.toLocaleString()} recorded by phone){wills.backups ? `, ${wills.backups} backed up to S3 after removal` : ''}.
           </p>
         </div>
 

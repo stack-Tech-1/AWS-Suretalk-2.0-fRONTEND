@@ -27,7 +27,7 @@ const TABS = [
   { id: 'profile', label: 'Profile', icon: User },
   { id: 'recordings', label: 'Recordings', icon: Mic },
   { id: 'scheduled', label: 'Scheduled', icon: Calendar },
-  { id: 'vault', label: 'Voice wills', icon: Shield },
+  { id: 'vault', label: 'Legacy Statements', icon: Shield },
   { id: 'footprint', label: 'Footprint', icon: Activity },
   { id: 'billing', label: 'Billing', icon: CreditCard },
 ];
@@ -361,11 +361,11 @@ export default function SuperUserDetailPage() {
       {activeTab === 'vault' && (
         <div className="space-y-3">
           {vault.length === 0 ? (
-            <div className="text-center py-12 text-gray-500"><Shield className="w-12 h-12 mx-auto mb-3 text-gray-300" /><p>No voice wills</p></div>
+            <div className="text-center py-12 text-gray-500"><Shield className="w-12 h-12 mx-auto mb-3 text-gray-300" /><p>No Legacy Statements</p></div>
           ) : vault.map(item => (
             <div key={item.id} className="card p-4">
               <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <p className="font-medium text-gray-900 dark:text-white">{item.title || 'Untitled will'}</p>
+                <p className="font-medium text-gray-900 dark:text-white">{item.title || 'Untitled statement'}</p>
                 {item.is_released && <span className="px-2 py-0.5 rounded-full text-xs bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300">Released</span>}
                 {item.admin_removed_at && <span className="px-2 py-0.5 rounded-full text-xs bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300">Removed by admin</span>}
                 {item.source === 'ivr' && <span className="px-2 py-0.5 rounded-full text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">Phone line</span>}

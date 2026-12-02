@@ -286,7 +286,7 @@ export default function UserDetail() {
                 <UsageBar label="Storage" used={Number(u.storage_bytes)} limit={u.storage_limit_gb * 1024 ** 3} color="bg-sky-500" format={formatBytes} />
                 <div className="grid grid-cols-2 gap-3 pt-2 text-sm">
                   <div className="p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50">
-                    <p className="text-gray-500">Voice wills</p>
+                    <p className="text-gray-500">Legacy Statements</p>
                     <p className="text-lg font-bold text-gray-800 dark:text-white">{u.will_count}</p>
                   </div>
                   <div className="p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50">

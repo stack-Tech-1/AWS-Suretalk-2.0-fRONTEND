@@ -62,7 +62,7 @@ function WillPanel({ willId, onClose, onChanged }) {
       setData(res.data);
       setError('');
     } catch (err) {
-      setError(err.message || 'Could not load this will');
+      setError(err.message || 'Could not load this statement');
     }
   }, [willId]);
 
@@ -95,7 +95,7 @@ function WillPanel({ willId, onClose, onChanged }) {
     setDeliver(true); deliverRef.current = true;
     confirm.open({
       kind: 'release',
-      title: 'Release this voice will?',
+      title: 'Release this Legacy Statement?',
       message: 'This can\'t be undone. Make sure the release condition has been verified (for example, a death certificate).',
       confirmLabel: 'Release',
       onConfirm: async () => {
@@ -104,7 +104,7 @@ function WillPanel({ willId, onClose, onChanged }) {
           setReleaseResult(res.data);
           toast.success(res.data.delivered
             ? `Released and delivered to ${res.data.delivered} recipient${res.data.delivered === 1 ? '' : 's'}`
-            : 'Released. Nobody was contacted automatically.', 'Will released');
+            : 'Released. Nobody was contacted automatically.', 'Statement released');
           await load();
           onChanged();
         } catch (err) {
@@ -119,18 +119,18 @@ function WillPanel({ willId, onClose, onChanged }) {
     setReason(''); reasonRef.current = '';
     confirm.open({
       kind: 'remove',
-      title: 'Remove this will from service?',
+      title: 'Remove this statement from service?',
       message: 'It will be hidden, the phone line will stop playing it, and any recipient links stop working. The recording is kept and you can restore it later.',
       confirmLabel: 'Remove', danger: true,
       onConfirm: async () => {
         if (reasonRef.current.trim().length < 5) { toast.warning('Give a reason (at least 5 characters)'); return true; }
         try {
           await api.removeWill(willId, reasonRef.current.trim());
-          toast.success('Will removed from service. The recording was kept.');
+          toast.success('Statement removed from service. The recording was kept.');
           await load();
           onChanged();
         } catch (err) {
-          toast.error(err.message || 'Could not remove the will');
+          toast.error(err.message || 'Could not remove the statement');
           return true;
         }
       }
@@ -143,7 +143,7 @@ function WillPanel({ willId, onClose, onChanged }) {
     confirm.open({
       kind: 'pause',
       title: 'Pause this release?',
-      message: 'No reminders are sent and the will is not released while it is paused. Resuming restarts the reminders.',
+      message: 'No reminders are sent and the statement is not released while it is paused. Resuming restarts the reminders.',
       confirmLabel: 'Pause',
       onConfirm: async () => {
         if (reasonRef.current.trim().length < 5) { toast.warning('Give a reason (at least 5 characters)'); return true; }
@@ -164,12 +164,12 @@ function WillPanel({ willId, onClose, onChanged }) {
   });
 
   const restore = () => confirm.open({
-    title: 'Restore this will?',
+    title: 'Restore this statement?',
     message: 'It becomes visible again and the phone line can play it. Recipient links that haven\'t expired start working again.',
     confirmLabel: 'Restore',
     onConfirm: async () => {
-      try { await api.restoreWill(willId); toast.success('Will restored'); await load(); onChanged(); }
-      catch (err) { toast.error(err.message || 'Could not restore the will'); return true; }
+      try { await api.restoreWill(willId); toast.success('Statement restored'); await load(); onChanged(); }
+      catch (err) { toast.error(err.message || 'Could not restore the statement'); return true; }
     }
   });
 
@@ -181,11 +181,11 @@ function WillPanel({ willId, onClose, onChanged }) {
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/40" onClick={onClose} />
       <motion.aside
         initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'tween', duration: 0.25 }}
-        role="dialog" aria-modal="true" aria-label="Voice will details"
+        role="dialog" aria-modal="true" aria-label="Legacy Statement details"
         className="relative w-full max-w-xl h-full overflow-y-auto bg-white dark:bg-gray-900 shadow-2xl"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-900/95 backdrop-blur">
-          <h2 className="font-display text-lg font-bold text-gray-800 dark:text-white">Voice will</h2>
+          <h2 className="font-display text-lg font-bold text-gray-800 dark:text-white">Legacy Statement</h2>
           <button onClick={onClose} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Close"><X className="w-5 h-5" /></button>
         </div>
 
@@ -247,7 +247,7 @@ function WillPanel({ willId, onClose, onChanged }) {
                     </li>
                   ))}
                 </ul>
-              ) : <p className="text-sm text-gray-500">No beneficiaries named on this will.</p>}
+              ) : <p className="text-sm text-gray-500">No beneficiaries named on this statement.</p>}
               {!w.is_released && data.recipients.length > 0 && reachable.length < data.recipients.length && (
                 <p className="text-xs text-amber-600 dark:text-amber-400 mt-2">Some recipients have no phone or email, so they can&apos;t be sent a link automatically.</p>
               )}
@@ -296,7 +296,7 @@ function WillPanel({ willId, onClose, onChanged }) {
                 </>
               ) : (
                 <p className="text-sm text-gray-600 dark:text-gray-400 flex items-start gap-2">
-                  <Shield className="w-4 h-4 mt-0.5 flex-shrink-0" /> This will stays private until it&apos;s released. Nobody, including admins, can listen to it before then.
+                  <Shield className="w-4 h-4 mt-0.5 flex-shrink-0" /> This statement stays private until it&apos;s released. Nobody, including admins, can listen to it before then.
                 </p>
               )}
             </section>
@@ -317,7 +317,7 @@ function WillPanel({ willId, onClose, onChanged }) {
               {!w.is_released && !w.admin_removed_at && (w.release_flow !== 'auto' || ['paused', 'failed'].includes(w.release_state)) && (
                 <button onClick={openRelease}
                   className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-green-600 to-emerald-500 text-white font-medium">
-                  <Send className="w-4 h-4" /> Release will
+                  <Send className="w-4 h-4" /> Release statement
                 </button>
               )}
               {w.admin_removed_at ? (
@@ -398,7 +398,7 @@ export default function VoiceWills() {
       setPagination(res.data.pagination || { total: 0, totalPages: 1 });
       setError("");
     } catch (err) {
-      setError(err.message || "Could not load voice wills");
+      setError(err.message || "Could not load Legacy Statements");
     } finally {
       setLoading(false);
     }
@@ -422,10 +422,10 @@ export default function VoiceWills() {
           <div>
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500"><FileText className="w-6 h-6 text-white" /></div>
-              <h1 className="font-display text-3xl font-bold text-gray-800 dark:text-white">Voice wills</h1>
+              <h1 className="font-display text-3xl font-bold text-gray-800 dark:text-white">Legacy Statements</h1>
               {loading && <RefreshCw className="w-5 h-5 text-gray-400 animate-spin" />}
             </div>
-            <p className="text-gray-600 dark:text-gray-400">Review wills, release them to beneficiaries, and track delivery.</p>
+            <p className="text-gray-600 dark:text-gray-400">Review Legacy Statements, release them to beneficiaries, and track delivery.</p>
           </div>
           <button onClick={refresh} className="flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800">
             <RefreshCw className="w-4 h-4" /> Refresh
@@ -438,7 +438,7 @@ export default function VoiceWills() {
           className="w-full mb-6 p-4 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 flex items-center gap-3 text-left">
           <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
           <span className="text-sm text-red-800 dark:text-red-300">
-            <strong>{stats.due} will{stats.due === 1 ? ' is' : 's are'} due for release.</strong> Their release date has passed — review and release when the condition is confirmed.
+            <strong>{stats.due} statement{stats.due === 1 ? ' is' : 's are'} due for release.</strong> Their release date has passed — review and release when the condition is confirmed.
           </span>
         </button>
       )}
@@ -483,7 +483,7 @@ export default function VoiceWills() {
       {error ? (
         <div className="glass rounded-2xl p-10 text-center">
           <AlertCircle className="w-10 h-10 text-red-500 mx-auto mb-3" />
-          <p className="text-gray-700 dark:text-gray-300 mb-4">Couldn&apos;t load voice wills ({error}).</p>
+          <p className="text-gray-700 dark:text-gray-300 mb-4">Couldn&apos;t load Legacy Statements ({error}).</p>
           <button onClick={loadWills} className="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium">Try again</button>
         </div>
       ) : (
@@ -518,7 +518,7 @@ export default function VoiceWills() {
           {!loading && wills.length === 0 && (
             <div className="text-center py-16">
               <FileText className="w-10 h-10 text-gray-400 mx-auto mb-3" />
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-1">No voice wills here</h3>
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-1">No Legacy Statements here</h3>
               <p className="text-gray-600 dark:text-gray-400">{search ? 'Try a different search.' : 'Nothing matches this filter.'}</p>
             </div>
           )}
@@ -539,7 +539,7 @@ export default function VoiceWills() {
       <div className="mt-8 p-5 rounded-2xl border border-purple-200 dark:border-purple-800 bg-purple-50/60 dark:bg-purple-900/10 flex items-start gap-3">
         <Shield className="w-5 h-5 text-purple-500 flex-shrink-0 mt-0.5" />
         <p className="text-sm text-gray-700 dark:text-gray-300">
-          Voice wills are sensitive. They stay private until released, releasing can&apos;t be undone, and every release, removal, restore and listen is recorded in the
+          Legacy Statements are sensitive. They stay private until released, releasing can&apos;t be undone, and every release, removal, restore and listen is recorded in the
           {' '}<Link href="/adminDashboard/security" className="font-medium text-brand-600 dark:text-brand-400">audit log</Link>.
         </p>
       </div>
