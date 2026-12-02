@@ -66,6 +66,7 @@ export default function CreateVoiceWill() {
   const [trustedEmail, setTrustedEmail] = useState('');
   // The owner confirms beneficiaries expect messages from them (needed for texts to non-customers)
   const [recipientConsent, setRecipientConsent] = useState(false);
+  const [disclaimerAccepted, setDisclaimerAccepted] = useState(false); // "not a legal will" (required)
   const needsConsent = selectedBeneficiaries.length > 0 || (autoRelease && trustedPhone.trim() !== '');
 
   // Contacts / beneficiaries
@@ -290,6 +291,7 @@ export default function CreateVoiceWill() {
       if (trustedEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trustedEmail.trim())) { setError(t('willAuto.trustedEmailInvalid')); return; }
     } else if (releaseCondition === 'date' && !releaseDate) { setError(t('willc.needDate')); return; }
     if (needsConsent && !recipientConsent) { setError(t('consent.recipientNeeded')); return; }
+    if (!disclaimerAccepted) { setError(t('willDisclaimer.needed')); return; }
 
     try {
       setUploading(true);
@@ -932,6 +934,25 @@ export default function CreateVoiceWill() {
                 )}
               </div>
 
+              <div className="mb-4 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-900/20 p-4">
+                <p className="text-sm font-semibold text-amber-900 dark:text-amber-200 mb-1.5">{t('willDisclaimer.title')}</p>
+                <div className="space-y-1.5 text-xs leading-relaxed text-amber-900/80 dark:text-amber-100/80">
+                  <p>{t('willDisclaimer.p1')}</p>
+                  <p>{t('willDisclaimer.p2')}</p>
+                  <p>{t('willDisclaimer.p3')}</p>
+                </div>
+              </div>
+              <label htmlFor="willDisclaimer" className="flex items-start gap-3 mb-4 cursor-pointer">
+                <input
+                  id="willDisclaimer"
+                  type="checkbox"
+                  checked={disclaimerAccepted}
+                  onChange={(e) => setDisclaimerAccepted(e.target.checked)}
+                  className="mt-1 h-5 w-5 rounded border-gray-300 text-purple-700 focus:ring-purple-500"
+                />
+                <span className="text-sm text-gray-700 dark:text-gray-300">{t('willDisclaimer.checkbox')}</span>
+              </label>
+
               {needsConsent && (
                 <label htmlFor="recipientConsent" className="flex items-start gap-3 mb-4 cursor-pointer">
                   <input
@@ -947,7 +968,7 @@ export default function CreateVoiceWill() {
 
               <button
                 onClick={handleSubmit}
-                disabled={uploading || !hasAudio || !title.trim() || (needsConsent && !recipientConsent)}
+                disabled={uploading || !hasAudio || !title.trim() || !disclaimerAccepted || (needsConsent && !recipientConsent)}
                 className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-purple-700 to-indigo-600 text-white rounded-xl font-bold text-base shadow-lg shadow-purple-700/25 hover:shadow-purple-700/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
               >
                 {uploading ? (
